@@ -166,7 +166,7 @@
           "jira_site_url": "https://sa5425592.atlassian.net"
         }
       },
-      "agent_mode": "multi",
+      "agent_mode": "single",
       "max_concurrent_subagents": 3,
       "enable_memory": false,
       "memory_ttl_days": 90,

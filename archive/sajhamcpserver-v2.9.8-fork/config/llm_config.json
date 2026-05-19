@@ -1,19 +1,19 @@
 {
   "provider": "xai",
   "anthropic": {
-    "api_key": "",
     "model": "claude-haiku-4-5-20251001",
-    "max_tokens": 8192
+    "max_tokens": 8192,
+    "api_key": ""
   },
   "xai": {
-    "api_key": "",
     "model": "grok-3",
-    "max_tokens": 8192
+    "max_tokens": 8192,
+    "api_key": ""
   },
   "huggingface": {
-    "api_key": "",
     "model": "Qwen/Qwen2.5-72B-Instruct",
-    "max_tokens": 4096
+    "max_tokens": 4096,
+    "api_key": ""
   },
   "bedrock": {
     "model_id": "us.anthropic.claude-sonnet-4-20250514-v1:0",

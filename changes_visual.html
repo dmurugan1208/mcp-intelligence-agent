@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Setup Fixes — Visual Summary</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e0e0e0; padding: 30px; }
+  h1 { text-align: center; font-size: 1.8rem; color: #fff; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #888; margin-bottom: 30px; font-size: 0.95rem; }
+
+  .fix { background: #1a1d27; border-radius: 12px; margin-bottom: 20px; overflow: hidden; border: 1px solid #2a2d3a; }
+  .fix-header { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: #1e2130; }
+  .fix-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1rem; flex-shrink: 0; }
+  .fix-title { font-size: 1.05rem; font-weight: 600; color: #fff; }
+  .fix-body { padding: 16px 20px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .col { flex: 1; min-width: 260px; }
+  .col-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+
+  .before { background: #2a1a1a; border: 1px solid #5a2020; border-radius: 8px; padding: 12px; }
+  .after  { background: #1a2a1a; border: 1px solid #205a20; border-radius: 8px; padding: 12px; }
+  .before .col-label { color: #e05555; }
+  .after  .col-label { color: #55c955; }
+
+  .file-badge { display: inline-block; background: #252836; border: 1px solid #3a3d50; border-radius: 4px; padding: 2px 8px; font-size: 0.78rem; font-family: monospace; color: #a0b4ff; margin-bottom: 8px; }
+  .desc { font-size: 0.88rem; color: #b0b0b0; line-height: 1.5; }
+
+  code { background: #252836; padding: 1px 5px; border-radius: 3px; font-family: monospace; font-size: 0.82rem; color: #f0a070; }
+
+  .arrow { display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #4a9eff; flex-shrink: 0; padding: 0 4px; }
+
+  /* colours per fix */
+  .c1 .fix-num { background: #3b1fa8; color: #a89fff; }
+  .c2 .fix-num { background: #a83b1f; color: #ffa07a; }
+  .c3 .fix-num { background: #1f6ea8; color: #7ac6ff; }
+  .c4 .fix-num { background: #a8761f; color: #ffd07a; }
+  .c5 .fix-num { background: #1fa862; color: #7affb8; }
+  .c6 .fix-num { background: #a81fa8; color: #ff7aff; }
+
+  .summary-table { width: 100%; border-collapse: collapse; margin-top: 30px; background: #1a1d27; border-radius: 12px; overflow: hidden; border: 1px solid #2a2d3a; }
+  .summary-table th { background: #1e2130; padding: 12px 16px; text-align: left; font-size: 0.8rem; color: #888; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .summary-table td { padding: 11px 16px; border-top: 1px solid #22253a; font-size: 0.87rem; vertical-align: top; }
+  .summary-table tr:hover td { background: #1e2130; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+  .tag-created  { background: #1a3a1a; color: #55c955; border: 1px solid #205a20; }
+  .tag-modified { background: #1a2a3a; color: #55aaff; border: 1px solid #204a5a; }
+  .tag-config   { background: #3a2a1a; color: #ffaa55; border: 1px solid #5a3a20; }
+</style>
+</head>
+<body>
+
+<h1>MCP Intelligence Agent — What Was Fixed</h1>
+<p class="subtitle">6 issues found and resolved during local setup on Windows</p>
+
+<!-- Fix 1 -->
+<div class="fix c1">
+  <div class="fix-header">
+    <div class="fix-num">1</div>
+    <div class="fix-title">API Key Configuration</div>
+  </div>
+  <div class="fix-body">
+    <div class="col">
+      <div class="before">
+        <div class="col-label">Before</div>
+        <span class="file-badge">.env.example</span>
+        <p class="desc">No <code>.env</code> file existed. App had no AI model connected. <code>LLM_PROVIDER=anthropic</code> with a placeholder key.</p>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="after">
+        <div class="col-label">After</div>
+        <span class="file-badge">.env</span>
+        <p class="desc">Created <code>.env</code> with <code>LLM_PROVIDER=xai</code>, <code>XAI_API_KEY</code>, and <code>XAI_MODEL=grok-3</code>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fix 2 -->
+<div class="fix c2">
+  <div class="fix-header">
+    <div class="fix-num">2</div>
+    <div class="fix-title">Broken Python Packages (tools_pack_impl &amp; tools_pack_lib)</div>
+  </div>
+  <div class="fix-body">
+    <div class="col">
+      <div class="before">
+        <div class="col-label">Before — Text files, not code</div>
+        <span class="file-badge">tools-pack/tools_pack_impl</span>
+        <p class="desc">Was a plain text file containing only the word <code>impl</code>. Python couldn't import it → SAJHA loaded <strong>0 tools</strong>.</p>
+        <br>
+        <span class="file-badge">tools-pack/tools_pack_lib</span>
+        <p class="desc">Same problem — plain text file containing <code>lib</code>.</p>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="after">
+        <div class="col-label">After — Proper Python packages</div>
+        <span class="file-badge">tools_pack_impl/__init__.py</span>
+        <p class="desc">Created folder + <code>__init__.py</code> that redirects imports to the real <code>impl/</code> folder.</p>
+        <br>
+        <span class="file-badge">tools_pack_lib/__init__.py</span>
+        <p class="desc">Same fix — redirects to real <code>lib/</code> folder. SAJHA now loads <strong>84 tools</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fix 3 -->
+<div class="fix c3">
+  <div class="fix-header">
+    <div class="fix-num">3</div>
+    <div class="fix-title">Missing Python Dependencies</div>
+  </div>
+  <div class="fix-body">
+    <div class="col">
+      <div class="before">
+        <div class="col-label">Before</div>
+        <span class="file-badge">tools-pack/requirements.txt</span>
+        <p class="desc">Libraries listed but not installed. Tools crashed immediately on use: <code>ModuleNotFoundError: No module named 'rank_bm25'</code></p>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="after">
+        <div class="col-label">After</div>
+        <p class="desc">Installed all missing packages:<br>
+        <code>rank-bm25</code> · <code>pdfplumber</code> · <code>pymupdf</code> · <code>python-docx</code> · <code>openpyxl</code> · <code>pandas</code> · <code>plotly</code> · <code>pyarrow</code> · <code>duckdb</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fix 4 -->
+<div class="fix c4">
+  <div class="fix-header">
+    <div class="fix-num">4</div>
+    <div class="fix-title">Agent Started Before SAJHA Had Tools Ready</div>
+  </div>
+  <div class="fix-body">
+    <div class="col">
+      <div class="before">
+        <div class="col-label">Before</div>
+        <p class="desc">Agent server started while SAJHA was still loading. It discovered <strong>0 tools</strong> and memorised that empty list forever. Grok-3 would say "I'll do that" but had nothing to execute.</p>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="after">
+        <div class="col-label">After</div>
+        <p class="desc">Waited for SAJHA to finish loading (shows "READY" + 84 tools), then restarted the agent server. It now discovers <strong>79 tools</strong> correctly at startup.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fix 5 -->
+<div class="fix c5">
+  <div class="fix-header">
+    <div class="fix-num">5</div>
+    <div class="fix-title">xAI (Grok-3) — Unsupported stream_options Parameter</div>
+  </div>
+  <div class="fix-body">
+    <div class="col">
+      <div class="before">
+        <div class="col-label">Before — agent/llm_factory.py line 67</div>
+        <p class="desc">Had <code>stream_options={"include_usage": True}</code> — an OpenAI-only setting that xAI's API doesn't support. Disrupted tool call streaming.</p>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="after">
+        <div class="col-label">After — agent/llm_factory.py</div>
+        <p class="desc">Removed <code>stream_options</code> from the xAI config block. Grok-3 can now stream tool calls correctly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fix 6 -->
+<div class="fix c6">
+  <div class="fix-header">
+    <div class="fix-num">6</div>
+    <div class="fix-title">Worker in Multi-Agent Mode — Sub-agent Talked Instead of Acting</div>
+  </div>
+  <div class="fix-body">
+    <div class="col">
+      <div class="before">
+        <div class="col-label">Before</div>
+        <span class="file-badge">workers.json → w-market-risk</span>
+        <p class="desc"><code>"agent_mode": "multi"</code> — every request was handed to a sub-agent. The sub-agent (Grok-3) responded with text like <em>"call list_uploaded_files"</em> instead of actually running the tool.</p>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="after">
+        <div class="col-label">After</div>
+        <span class="file-badge">workers.json → w-market-risk</span>
+        <p class="desc"><code>"agent_mode": "single"</code> — Grok-3 now handles requests directly, calls tools itself, and returns real results. File listing works correctly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary table -->
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>File Changed</th>
+      <th>Type</th>
+      <th>What Changed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><code>.env</code></td>
+      <td><span class="tag tag-created">Created</span></td>
+      <td>Set LLM_PROVIDER=xai, XAI_API_KEY, XAI_MODEL=grok-3</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code>tools-pack/tools_pack_impl/__init__.py</code></td>
+      <td><span class="tag tag-created">Created</span></td>
+      <td>Replaced text file with Python package that redirects to impl/</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code>tools-pack/tools_pack_lib/__init__.py</code></td>
+      <td><span class="tag tag-created">Created</span></td>
+      <td>Replaced text file with Python package that redirects to lib/</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><code>tools-pack/requirements.txt</code></td>
+      <td><span class="tag tag-config">Installed</span></td>
+      <td>pip install rank-bm25, pdfplumber, pymupdf, duckdb, etc.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Agent server process</td>
+      <td><span class="tag tag-config">Restarted</span></td>
+      <td>Restarted after SAJHA fully loaded so tools were discovered</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><code>agent/llm_factory.py</code></td>
+      <td><span class="tag tag-modified">Modified</span></td>
+      <td>Removed stream_options from xAI config (line 67)</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><code>archive/.../config/workers.json</code></td>
+      <td><span class="tag tag-modified">Modified</span></td>
+      <td>Changed agent_mode from "multi" to "single" for w-market-risk</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
